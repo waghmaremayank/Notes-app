@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes — Home</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/nothing-font-5x7" rel="stylesheet">
+
+  <!-- Tailwind CDN + Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../tailwind-config.js"></script>
+
+  <!-- Home-specific styles -->
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="home-body">
+
+  <!-- ── Mobile Frame ───────────────────────────────────────────── -->
+  <div class="phone-frame" id="homeScreen">
+
+    <!-- 1. Background dots image -->
+    <div class="bg-dots-container">
+      <img src="../../assets/images/dots.png" alt="" class="bg-dots-image">
+    </div>
+
+    <!-- 2. Status Bar -->
+    <div class="status-bar">
+      <span class="status-time font-jersey">09:41</span>
+      <div class="status-icons">
+        <img src="../../assets/icons/carbon_skill-level-advanced.svg" alt="signal" class="icon-signal">
+        <img src="../../assets/icons/material-symbols_wifi.svg"        alt="wifi"   class="icon-wifi">
+        <img src="../../assets/icons/gg_battery.svg"                   alt="battery" class="icon-battery">
+      </div>
+    </div>
+
+    <!-- 3. Hamburger Menu -->
+    <div class="hamburger-btn" id="menuBtn">
+      <img src="../../assets/icons/three lines.svg" alt="menu" class="w-full h-full">
+    </div>
+
+    <!-- 4. Dark top-bar (partially off-screen, rounded bottom) -->
+    <div class="top-bar-accent"></div>
+
+    <!-- 5. Yellow circle decoration (bottom) -->
+    <div class="yellow-circle"></div>
+
+    <!-- 6. "Keep Your Notes" label -->
+    <p class="keep-notes-label font-nothing">Keep Your<br>Notes</p>
+
+    <!-- 7. Main Content Area -->
+    <div class="main-content">
+
+      <!-- Stamp (Van Gogh top-left) -->
+      <div class="deco-stamp">
+        <img src="../../assets/images/stamp.png" alt="stamp">
+      </div>
+
+      <!-- Bandage (rotated, top-right) -->
+      <div class="deco-bandage-wrapper">
+        <div class="deco-bandage-inner">
+          <img src="../../assets/images/bandage.png" alt="bandage">
+        </div>
+      </div>
+
+      <!-- Large Clock -->
+      <p class="big-clock font-nothing">
+        <span class="clock-hours">09</span><span class="clock-minutes">:20</span>
+      </p>
+
+      <!-- Date -->
+      <p class="date-label font-jersey">March 19-3-2026</p>
+
+      <!-- Cat peeking -->
+      <div class="deco-cat">
+        <img src="../../assets/images/cat.png" alt="cat">
+      </div>
+
+      <!-- Red Eye stamp -->
+      <div class="deco-red-eye">
+        <img src="../../assets/images/Red eye.png" alt="eye">
+      </div>
+
+      <!-- Note Card 1 (large) -->
+      <div class="note-card note-card--large" id="noteCard1">
+        <p class="note-placeholder font-jersey" id="placeholder1">Type Anything To Remember</p>
+        <span class="note-cursor" id="cursor1"></span>
+        <textarea class="note-textarea font-jersey" id="noteInput1" placeholder="" maxlength="500"></textarea>
+      </div>
+
+      <!-- Note Card 2 (small) -->
+      <div class="note-card note-card--small" id="noteCard2">
+        <p class="note-placeholder font-jersey" id="placeholder2">Type Anything To Remember</p>
+        <span class="note-cursor" id="cursor2"></span>
+        <textarea class="note-textarea font-jersey" id="noteInput2" placeholder="" maxlength="300"></textarea>
+      </div>
+
+      <!-- Weekday Bar -->
+      <div class="weekday-bar">
+        <!-- Mon circle highlight -->
+        <div class="weekday-highlight"></div>
+        <div class="weekday-labels font-jersey">
+          <span class="weekday-item">Sun</span>
+          <span class="weekday-item weekday-item--active">Mon</span>
+          <span class="weekday-item">Tue</span>
+          <span class="weekday-item">Wed</span>
+          <span class="weekday-item">Thur</span>
+          <span class="weekday-item">Fri</span>
+          <span class="weekday-item">Sat</span>
+        </div>
+      </div>
+
+    </div><!-- /main-content -->
+
+  </div><!-- /phone-frame -->
+
+  <script src="./script.js"></script>
+</body>
+</html>

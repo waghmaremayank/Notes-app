@@ -1,0 +1,399 @@
+/* ─── Global Reset ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── Body: centers the phone frame ─────────────────────────────── */
+.home-body {
+  min-height: 100vh;
+  background: #2a2a2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+}
+
+/* ─── Phone Frame 402 × 874 (418 × 890 with border) ─────────────── */
+.phone-frame {
+  position: relative;
+  width: 418px;
+  height: 890px;
+  background-color: #cccbc1;
+  border-radius: 40px;
+  border: 8px solid #111;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* ─── Background dots ────────────────────────────────────────────── */
+.bg-dots-container {
+  position: absolute;
+  width: 402px;
+  height: 874px;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.bg-dots-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+
+/* ─── Status Bar ─────────────────────────────────────────────────── */
+.status-bar {
+  position: absolute;
+  top: 9px;
+  left: 20px;
+  width: 362px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1px;
+  z-index: 10;
+}
+.status-time {
+  font-size: 25.053px;
+  line-height: normal;
+  color: #5d5c50;
+  width: 41px;
+  text-align: center;
+}
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 73px;
+}
+.icon-signal  { width: 15px; height: 15px; display: block; }
+.icon-wifi    { width: 18px; height: 18px; display: block; }
+.icon-battery { width: 21px; height: 21px; display: block; }
+
+/* ─── Hamburger ──────────────────────────────────────────────────── */
+.hamburger-btn {
+  position: absolute;
+  top: 46px;
+  left: 23px;
+  width: 29px;
+  height: 16px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* ─── Dark rounded accent bar at top (partially off-screen) ─────── */
+.top-bar-accent {
+  position: absolute;
+  top: -136px;
+  left: 0;
+  width: 402px;
+  height: 133px;
+  background: #5d5c50;
+  border-bottom-left-radius: 52px;
+  border-bottom-right-radius: 52px;
+}
+
+/* ─── Yellow circle at bottom ────────────────────────────────────── */
+.yellow-circle {
+  position: absolute;
+  top: 758px;
+  left: 39px;
+
+  width: 325px;
+  height: 325px;
+  border-radius: 50%;
+  background-color: #e8e648;
+}
+
+/* ─── "Keep Your Notes" label ────────────────────────────────────── */
+.keep-notes-label {
+  position: absolute;
+  top: 779px;
+  /* Figma: left 202.39px, -translate-x-1/2 */
+  left: 202.39px;
+  transform: translateX(-50%);
+  width: 80.782px;
+  height: 28px;
+  font-size: 13.956px;
+  color: #5d5c50;
+  text-align: center;
+  line-height: normal;
+  z-index: 5;
+}
+
+/* ─── Main Content Area ──────────────────────────────────────────── */
+.main-content {
+  position: absolute;
+  left: 0;
+  top: 52px;
+  width: 100%;
+  height: 682px;
+}
+
+/* ─── Decorative: Stamp (Van Gogh) ──────────────────────────────── */
+.deco-stamp {
+  position: absolute;
+  left: 7px;
+  top: 82px;
+  width: 62px;
+  height: 84px;
+  overflow: hidden;
+}
+.deco-stamp img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ─── Decorative: Bandage (rotated) ─────────────────────────────── */
+.deco-bandage-wrapper {
+  position: absolute;
+  left: 105px;
+  top: 0;
+  width: 385.341px;
+  height: 190.542px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.deco-bandage-inner {
+  transform: rotate(17.8deg);
+  width: 385.099px;
+  height: 190.077px;
+  position: relative;
+  rotate: -17.8deg;
+  overflow: hidden;
+}
+.deco-bandage-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+/* ─── Big Clock ──────────────────────────────────────────────────── */
+.big-clock {
+  position: absolute;
+  left: 50%;
+  top: 160px;
+  transform: translateX(-50%);
+  width: 546.897px;
+  height: 104px;
+  font-size: 94.485px;
+  text-align: center;
+  line-height: normal;
+  letter-spacing: -2px;
+}
+.clock-hours   { color: #5d5c50; }
+.clock-minutes { color: rgba(111, 110, 99, 0.62); }
+
+/* ─── Date Label ─────────────────────────────────────────────────── */
+.date-label {
+  position: absolute;
+  left: 50%;
+  top: 261px;
+  transform: translateX(-50%);
+  width: 171px;
+  height: 19px;
+  font-size: 18.308px;
+  color: #726f64;
+  text-align: center;
+  line-height: normal;
+}
+
+/* ─── Decorative: Cat ────────────────────────────────────────────── */
+.deco-cat {
+  position: absolute;
+  left: 52px;
+  top: 309px;
+  width: 83px;
+  height: 39px;
+  overflow: hidden;
+}
+.deco-cat img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ─── Decorative: Red Eye ────────────────────────────────────────── */
+.deco-red-eye {
+  position: absolute;
+  left: 258px;
+  top: 247px;
+  width: 128px;
+  height: 123px;
+  overflow: hidden;
+  z-index: 3;
+}
+.deco-red-eye img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ─── Note Cards ─────────────────────────────────────────────────── */
+.note-card {
+  position: absolute;
+  left: 7px;
+  background: #5d5c50;
+  border-radius: 21px;
+  overflow: hidden;
+}
+
+/* Large note card */
+.note-card--large {
+  top: 347px;
+  width: 388px;
+  height: 183px;
+}
+
+/* Small note card */
+.note-card--small {
+  top: 538px;
+  width: 388px;
+  height: 95px;
+}
+
+/* Placeholder text inside card */
+.note-placeholder {
+  position: absolute;
+  left: 34%;
+  transform: translateX(-50%);
+  top: 20px;
+  width: 223px;
+  height: 19px;
+  font-size: 18.308px;
+  color: #ddd7b1;
+  text-align: left;
+  line-height: normal;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+/* Blinking cursor bar */
+.note-cursor {
+  position: absolute;
+  left: calc(34% + 178px / 2 - 14px); /* just after placeholder */
+  top: 22px;
+  width: 7px;
+  height: 13px;
+  background: #ddd7b1;
+  animation: blink 1s step-end infinite;
+}
+
+/* Hidden when textarea has text */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* Editable textarea */
+.note-textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  color: #ddd7b1;
+  font-size: 18.308px;
+  padding: 18px 20px;
+  line-height: 1.5;
+  caret-color: #ddd7b1;
+}
+
+/* ─── Weekday Bar ────────────────────────────────────────────────── */
+.weekday-bar {
+  position: absolute;
+  left: 0;
+  top: 642px;
+  width: 401px;
+  height: 40px;
+}
+
+/* Mon circle indicator */
+.weekday-highlight {
+  position: absolute;
+  left: 76px;
+  top: 8px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #939186;
+  opacity: 100%;
+}
+
+/* Row of day labels */
+.weekday-labels {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 401px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.weekday-item {
+  display: inline-block;
+  width: 52px;
+  height: 19px;
+  font-size: 18.308px;
+  color: #5d5c50;
+  text-align: center;
+  line-height: normal;
+  flex-shrink: 0;
+}
+
+/* Active day: cream colored, slightly rotated */
+.weekday-item--active {
+  color: #ddd7b1;
+  transform: rotate(-20.21deg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 35.794px;
+  width: 55.362px;
+}
+
+/* ─── Responsive: scale down on smaller viewports ───────────────── */
+@media (max-height: 900px) {
+  .phone-frame {
+    transform: scale(0.92);
+    transform-origin: center top;
+  }
+}
+@media (max-height: 820px) {
+  .phone-frame {
+    transform: scale(0.82);
+    transform-origin: center top;
+  }
+}
+@media (max-height: 720px) {
+  .phone-frame {
+    transform: scale(0.72);
+    transform-origin: center top;
+  }
+}
+@media (max-width: 450px) {
+  .home-body { align-items: flex-start; padding-top: 0; }
+  .phone-frame {
+    border-radius: 0;
+    border: none;
+    transform: none;
+    width: 100vw;
+    height: 100dvh;
+  }
+}
